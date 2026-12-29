@@ -19,3 +19,5 @@ update_history.json
 ignored_channels.json
 
 sync_run.log
+
+folder_audit_report.json
