@@ -94,6 +94,26 @@ def save_backup(filters):
         json.dump(backup, file, indent=4, ensure_ascii=False, default=str)
 
 
+def get_extra_text(client, entity):
+    """Read a channel's bio and latest 5 text messages as a fallback."""
+    parts = []
+    try:
+        full = client(functions.channels.GetFullChannelRequest(entity))
+        bio = (full.full_chat.about or "").strip()
+        if bio:
+            parts.append(bio)
+
+        for msg in client.iter_messages(entity, limit=5):
+            if msg.text:
+                parts.append(msg.text.strip())
+    except Exception:
+        return ""
+    finally:
+        time.sleep(1)  # Gentle 1-second pause
+
+    return " ".join(parts)
+
+
 # Step 1: Read optional mode flags
 auto_mode = "--auto" in sys.argv
 dry_run = "--dry-run" in sys.argv
@@ -142,6 +162,11 @@ try:
                 category = overrides[cid]
             else:
                 category = categorize_channel(cname, categories)
+                # Only read bio/messages if the name alone didn't match
+                if category == "Uncategorized":
+                    extra_text = get_extra_text(client, dialog.entity)
+                    if extra_text:
+                        category = categorize_channel(f"{cname} {extra_text}", categories)
 
             folder_name = category_to_folder.get(category)
             if folder_name is None or folder_name == "Unassigned":
