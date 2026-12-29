@@ -1,0 +1,18 @@
+# Secrets, login session & Python cache
+.env
+.venv/
+*.session
+*.session-journal
+__pycache__/
+
+# Personal Telegram data & local logs (do not upload to GitHub)
+telegram_folders_backup.json
+existing_folders_report.json
+channel_categories.json
+folder_preview.json
+folder_comparison.json
+manual_overrides.json
+needs_review.json
+*_update_preview.json
+*_update_approval.json
+update_history.json

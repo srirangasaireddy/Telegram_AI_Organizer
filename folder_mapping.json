@@ -1,0 +1,46 @@
+{
+  "Anime": [
+    "Anime",
+    "Cartoons & Animation"
+  ],
+  "Manhwa&Novel": [
+    "Manhwa & Manga",
+    "Light Novels & Web Novels"
+  ],
+  "Movies": [
+    "Movies & Web Series"
+  ],
+  "Coding & AI": [
+    "Programming & Development",
+    "Artificial Intelligence",
+    "Cloud Computing & DevOps",
+    "Education, Books & Languages"
+  ],
+    "Tech & Tools": [
+    "Technology & Gadgets",
+    "Cybersecurity & OSINT",
+    "Modded Apps & Software",
+    "Video Editing & Design"
+  ],
+  "Finance": [
+    "Trading & Cryptocurrency",
+    "Online Earning & Payments",
+    "Shopping & Deals"
+  ],
+  "Sports & Bet": [
+    "Sports & Football",
+    "Betting & Predictions"
+  ],
+  "Bots": [
+    "Telegram Bots & Tools"
+  ],
+  "Songs": [
+    "Music & Songs"
+  ],
+  "OTS": [],
+  "Unassigned": [
+    "Uncategorized",
+    "Backup Channels",
+    "Gaming"
+  ]
+}
